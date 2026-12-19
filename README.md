@@ -6,6 +6,8 @@
 
 联调时，mock 服务返回的数据往往"太完美"：永远秒回、永远 200。这让你很难验证客户端在慢响应、超时、服务端错误下的表现。本 starter 在 mock 请求链路上加一层可控的故障注入：按概率让请求变慢、失败，用来驱动联调中的异常分支。
 
+> 与 Chaos Monkey for Spring Boot 的区别：后者面向预发/测试环境的韧性实验，配置重、面向混沌工程流程；本 starter 面向开发联调，一个开关、几行 YAML 就能让 mock 数据"不完美"。
+
 ## 功能
 
 - **延迟注入**：按概率对请求执行 `Thread.sleep`，时长在 `min-ms` 与 `max-ms` 之间随机。
@@ -37,6 +39,8 @@
 </dependency>
 ```
 
+> 当前版本已发布到 Maven Central（如仍拉不到，请等待同步或检查是否已点 Publish）。
+
 2. 只在联调环境（例如 `application-dev.yml`）打开开关：
 
 ```yaml
@@ -57,6 +61,16 @@ auto-mock:
 
 > 生产环境请保持 `auto-mock.enabled=false`（默认值），或者干脆不要引入本 starter。
 
+## 验证
+
+打开 `auto-mock.enabled=true` 并设置 `delay.rate=1.0`、`min-ms=max-ms=2000`，请求任意接口：
+
+```bash
+curl -w "time_total: %{time_total}s\n" http://localhost:8080/your-endpoint
+```
+
+预期响应时间约 2 秒。再切换到 `error.rate=1.0`、`status-code=503`，预期返回 HTTP 503 空响应。
+
 ## 工作原理
 
 - `AutoMockAutoConfiguration` 通过 `@ConditionalOnProperty(prefix = "auto-mock", name = "enabled", havingValue = "true")` 控制总开关。
@@ -69,7 +83,7 @@ auto-mock:
 mvn clean test
 ```
 
-要求 JDK 21 与 Spring Boot 3.x。
+要求 JDK 21 与 Spring Boot 3.x（已在 3.2.5 上验证）。
 
 ## 许可证
 
