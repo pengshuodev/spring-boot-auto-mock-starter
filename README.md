@@ -31,7 +31,7 @@
 
 ```xml
 <dependency>
-    <groupId>com.automock</groupId>
+    <groupId>io.github.pengshuodev</groupId>
     <artifactId>auto-mock-spring-boot-starter</artifactId>
     <version>1.0.0</version>
 </dependency>

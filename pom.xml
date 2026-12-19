@@ -11,13 +11,14 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.automock</groupId>
+    <groupId>io.github.pengshuodev</groupId>
     <artifactId>spring-boot-auto-mock-starter-parent</artifactId>
     <version>1.0.0</version>
     <packaging>pom</packaging>
 
-    <name>spring-boot-auto-mock-starter-parent</name>
-    <description>Fault injection layer for integration mock data: delay, error and timeout simulation.</description>
+    <name>spring-boot-auto-mock-starter</name>
+    <description>Fault injection layer for integration mock data: probabilistic delay and error injection for integration testing.</description>
+    <url>https://github.com/pengshuodev/spring-boot-auto-mock-starter</url>
 
     <modules>
         <module>auto-mock-spring-boot-autoconfigure</module>
@@ -28,13 +29,94 @@
         <java.version>21</java.version>
         <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <gpg.keyname>65C2D938A21B0E352E71CEE9E4B6BB5D8D4B5106</gpg.keyname>
     </properties>
 
     <licenses>
         <license>
-            <name>The Apache License, Version 2.0</name>
+            <name>Apache License, Version 2.0</name>
             <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
             <distribution>repo</distribution>
         </license>
     </licenses>
+
+    <developers>
+        <developer>
+            <id>pengshuodev</id>
+            <name>pengshuodev</name>
+            <email>1251844355@qq.com</email>
+            <url>https://github.com/pengshuodev</url>
+        </developer>
+    </developers>
+
+    <scm>
+        <url>https://github.com/pengshuodev/spring-boot-auto-mock-starter</url>
+        <connection>scm:git:https://github.com/pengshuodev/spring-boot-auto-mock-starter.git</connection>
+        <developerConnection>scm:git:git@github.com:pengshuodev/spring-boot-auto-mock-starter.git</developerConnection>
+        <tag>HEAD</tag>
+    </scm>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-source-plugin</artifactId>
+                <version>3.3.1</version>
+                <executions>
+                    <execution>
+                        <id>attach-sources</id>
+                        <goals>
+                            <goal>jar-no-fork</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <version>3.11.2</version>
+                <configuration>
+                    <doclint>none</doclint>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>attach-javadocs</id>
+                        <goals>
+                            <goal>jar</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-gpg-plugin</artifactId>
+                <version>3.2.7</version>
+                <executions>
+                    <execution>
+                        <id>sign-artifacts</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>sign</goal>
+                        </goals>
+                    </execution>
+                </executions>
+                <configuration>
+                    <keyname>${gpg.keyname}</keyname>
+                </configuration>
+            </plugin>
+
+            <plugin>
+                <groupId>org.sonatype.central</groupId>
+                <artifactId>central-publishing-maven-plugin</artifactId>
+                <version>0.9.0</version>
+                <extensions>true</extensions>
+                <configuration>
+                    <publishingServerId>central</publishingServerId>
+                    <autoPublish>false</autoPublish>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 </project>
